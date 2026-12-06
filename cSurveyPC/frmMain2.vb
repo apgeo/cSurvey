@@ -11716,7 +11716,7 @@ Friend Class frmMain2
                                         iSessionCount += 1
                                     Loop While oSurvey.Properties.Sessions.Contains(oSurvey.Properties.Sessions.GetID(Today, GetLocalizedString("main.visualtopodefaultsessionprefix") & " " & iSessionCount))
                                     oSession = oSurvey.Properties.Sessions.Add(Today, GetLocalizedString("main.visualtopodefaultsessionprefix") & " " & iSessionCount)
-                                    oSession.Declination = sLineParts(4)
+                                    oSession.Declination = modNumbers.StringToSingle(sLineParts(4))
                                     oSession.SideMeasuresReferTo = iStartEnd
 
                                     If bImportSetAsBranch Then
