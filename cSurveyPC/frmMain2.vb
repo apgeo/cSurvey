@@ -20315,15 +20315,20 @@ Friend Class frmMain2
             Dim oCustomBrush As cCustomBrush = e.Item
 
             Dim oItemsToChange As List(Of cItem) = New List(Of cItem)
-            For Each oItem As cItem In oSurvey.Plan.GetAllItems
+            'plan and profile items
+            For Each oItem As cItem In oSurvey.GetAllDesignItems
                 If oItem.Brush IsNot Nothing AndAlso oItem.Brush.Type = cBrush.BrushTypeEnum.Custom AndAlso oItem.Brush.GetID = oCustomBrush.ID Then
                     oItemsToChange.Add(oItem)
                 End If
             Next
             If oItemsToChange.Count > 0 Then
-                Dim oNewItem As cItemItems = New cItemItems(oSurvey, oCurrentDesign, pGetCurrentDesignTools.CurrentLayer, cIItem.cItemCategoryEnum.None)
-                Call oNewItem.AddRange(oItemsToChange)
-                Call pGetCurrentDesignTools.SelectItem(oNewItem)
+                'only items of the current design can be selected
+                Dim oItemsToSelect As List(Of cItem) = oItemsToChange.Where(Function(oItem) oItem.Design Is oCurrentDesign).ToList
+                If oItemsToSelect.Count > 0 Then
+                    Dim oNewItem As cItemItems = New cItemItems(oSurvey, oCurrentDesign, pGetCurrentDesignTools.CurrentLayer, cIItem.cItemCategoryEnum.None)
+                    Call oNewItem.AddRange(oItemsToSelect)
+                    Call pGetCurrentDesignTools.SelectItem(oNewItem)
+                End If
 
                 'TODO: undo may be added BUT brush must be managed...without restore give a invalid object error cause deleted brush will not be restored
                 'Call pGetCurrentDesignTools.BeginUndoSnapshot(modMain.GetLocalizedString("main.undo33"))
@@ -20339,15 +20344,27 @@ Friend Class frmMain2
             Dim oCustompen As cCustomPen = e.Item
 
             Dim oItemsToChange As List(Of cItem) = New List(Of cItem)
-            For Each oItem As cItem In oSurvey.Plan.GetAllItems
+            Dim oPointsToChange As List(Of cPoint) = New List(Of cPoint)
+            'plan and profile items
+            For Each oItem As cItem In oSurvey.GetAllDesignItems
                 If oItem.Pen IsNot Nothing AndAlso oItem.Pen.Type = cPen.PenTypeEnum.Custom AndAlso oItem.Pen.GetID = oCustompen.ID Then
                     oItemsToChange.Add(oItem)
                 End If
+                'pen of a single sequence of the item
+                For Each oPoint As cPoint In oItem.Points
+                    If oPoint.Pen IsNot Nothing AndAlso oPoint.Pen.Type = cPen.PenTypeEnum.Custom AndAlso oPoint.Pen.GetID = oCustompen.ID Then
+                        oPointsToChange.Add(oPoint)
+                    End If
+                Next
             Next
-            If oItemsToChange.Count > 0 Then
-                Dim oNewItem As cItemItems = New cItemItems(oSurvey, oCurrentDesign, pGetCurrentDesignTools.CurrentLayer, cIItem.cItemCategoryEnum.None)
-                Call oNewItem.AddRange(oItemsToChange)
-                Call pGetCurrentDesignTools.SelectItem(oNewItem)
+            If oItemsToChange.Count > 0 OrElse oPointsToChange.Count > 0 Then
+                'only items of the current design can be selected
+                Dim oItemsToSelect As List(Of cItem) = oItemsToChange.Where(Function(oItem) oItem.Design Is oCurrentDesign).ToList
+                If oItemsToSelect.Count > 0 Then
+                    Dim oNewItem As cItemItems = New cItemItems(oSurvey, oCurrentDesign, pGetCurrentDesignTools.CurrentLayer, cIItem.cItemCategoryEnum.None)
+                    Call oNewItem.AddRange(oItemsToSelect)
+                    Call pGetCurrentDesignTools.SelectItem(oNewItem)
+                End If
 
                 'TODO: undo may be added BUT pen must be managed...without restore give a invalid object error cause deleted pen will not be restored
                 'Call pGetCurrentDesignTools.BeginUndoSnapshot(modMain.GetLocalizedString("main.undo33"))
@@ -20356,6 +20373,9 @@ Friend Class frmMain2
                 End If
                 For Each oItem As cItem In oItemsToChange
                     oItem.Pen.ID = oCustompen.ID
+                Next
+                For Each oPoint As cPoint In oPointsToChange
+                    oPoint.Pen.ID = oCustompen.ID
                 Next
                 'Call pGetCurrentDesignTools.CommitUndoSnapshot()
             End If
