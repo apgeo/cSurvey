@@ -11176,7 +11176,7 @@ Friend Class frmMain2
                                         Exit For
                                     Else
                                         If bCommentSymbols Then
-                                            If oXLSSheet.Cells(r, iFirstColumn).Value = sCommentSymbols Then
+                                            If ("" & oXLSSheet.Cells(r, iFirstColumn).Value) = sCommentSymbols Then
                                                 Continue For
                                             End If
                                         End If
