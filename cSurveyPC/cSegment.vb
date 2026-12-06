@@ -1487,7 +1487,11 @@ Namespace cSurvey
                 Dim sFrom As String = .[From]
                 .[From] = .[To]
                 .[To] = sFrom
-                .Bearing = modPaint.NormalizeAngle(.Bearing - 180)
+                If GetBearingType() = BearingTypeEnum.CentesimalDegree Then
+                    .Bearing = ((.Bearing - 200) Mod 400 + 400) Mod 400
+                Else
+                    .Bearing = modPaint.NormalizeAngle(.Bearing - 180)
+                End If
                 .Inclination = - .Inclination
             End With
             bChanged = True
