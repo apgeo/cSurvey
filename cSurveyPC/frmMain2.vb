@@ -13264,8 +13264,11 @@ Friend Class frmMain2
                                                     'P=non disegnare: si può importare come superficie o duplicato
                                                     'C=non gestibile in csurvey
                                                     sFlags = sFlags.Substring(2)
+                                                    If sFlags.Contains("#") Then sFlags = sFlags.Substring(0, sFlags.IndexOf("#"))
                                                     If sFlags.Contains("L") Then
                                                         bExcludeSegment = True
+                                                    Else
+                                                        bExcludeSegment = False
                                                     End If
                                                     If sFlags.Contains("X") Then
                                                         bSkipSegment = True
