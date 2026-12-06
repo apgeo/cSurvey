@@ -10778,7 +10778,12 @@ Friend Class frmMain2
                                         dDirOut = modNumbers.StringToDecimal(oXLSSheet.Cells(r, 4).Value)
                                         Select Case iBearingType
                                             Case 0
-                                                dDir = (dDirIn + dDirOut) / 2.0
+                                                If Math.Abs(dDirIn - dDirOut) > 180D Then
+                                                    'readings on both sides of north (e.g. 358 and 2): average across 0/360
+                                                    dDir = modPaint.NormalizeAngle((dDirIn + dDirOut + 360D) / 2D)
+                                                Else
+                                                    dDir = (dDirIn + dDirOut) / 2.0
+                                                End If
                                             Case 1
                                                 dDir = dDirOut
                                             Case 2
