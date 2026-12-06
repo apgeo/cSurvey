@@ -20249,14 +20249,17 @@ Friend Class frmMain2
             Dim oCustomBrush As cCustomBrush = e.Item
 
             Dim oItemsToChange As List(Of cItem) = New List(Of cItem)
-            For Each oItem As cItem In oSurvey.Plan.GetAllItems
+            'plan and profile items: every item that uses the brush must be converted, not only the ones in the plan
+            For Each oItem As cItem In oSurvey.GetAllDesignItems
                 If oItem.Brush IsNot Nothing AndAlso oItem.Brush.ID = oCustomBrush.ID AndAlso oItem.Brush.Type = cBrush.BrushTypeEnum.User Then
                     oItemsToChange.Add(oItem)
                 End If
             Next
-            If oItemsToChange.Count > 0 Then
+            'only items of the current design can be selected
+            Dim oItemsToSelect As List(Of cItem) = oItemsToChange.Where(Function(oItem) oItem.Design Is oCurrentDesign).ToList
+            If oItemsToSelect.Count > 0 Then
                 Dim oNewItem As cItemItems = New cItemItems(oSurvey, oCurrentDesign, pGetCurrentDesignTools.CurrentLayer, cIItem.cItemCategoryEnum.None)
-                Call oNewItem.AddRange(oItemsToChange)
+                Call oNewItem.AddRange(oItemsToSelect)
                 Call pGetCurrentDesignTools.SelectItem(oNewItem)
             End If
 
@@ -20272,14 +20275,24 @@ Friend Class frmMain2
             Dim oCustomPen As cCustomPen = e.Item
 
             Dim oItemsToChange As List(Of cItem) = New List(Of cItem)
-            For Each oItem As cItem In oSurvey.Plan.GetAllItems
+            Dim oPointsToChange As List(Of cPoint) = New List(Of cPoint)
+            'plan and profile items: every item that uses the pen must be converted, not only the ones in the plan
+            For Each oItem As cItem In oSurvey.GetAllDesignItems
                 If oItem.Pen IsNot Nothing AndAlso oItem.Pen.ID = oCustomPen.ID AndAlso oItem.Pen.Type = cBrush.BrushTypeEnum.User Then
                     oItemsToChange.Add(oItem)
                 End If
+                'pen of a single sequence of the item
+                For Each oPoint As cPoint In oItem.Points
+                    If oPoint.Pen IsNot Nothing AndAlso oPoint.Pen.ID = oCustomPen.ID AndAlso oPoint.Pen.Type = cPen.PenTypeEnum.User Then
+                        oPointsToChange.Add(oPoint)
+                    End If
+                Next
             Next
-            If oItemsToChange.Count > 0 Then
+            'only items of the current design can be selected
+            Dim oItemsToSelect As List(Of cItem) = oItemsToChange.Where(Function(oItem) oItem.Design Is oCurrentDesign).ToList
+            If oItemsToSelect.Count > 0 Then
                 Dim oNewItem As cItemItems = New cItemItems(oSurvey, oCurrentDesign, pGetCurrentDesignTools.CurrentLayer, cIItem.cItemCategoryEnum.None)
-                Call oNewItem.AddRange(oItemsToChange)
+                Call oNewItem.AddRange(oItemsToSelect)
                 Call pGetCurrentDesignTools.SelectItem(oNewItem)
             End If
 
@@ -20288,6 +20301,9 @@ Friend Class frmMain2
             oSurvey.Pens.Delete(oCustomPen.ID)
             For Each oItem As cItem In oItemsToChange
                 oItem.Pen.Type = cPen.PenTypeEnum.Custom
+            Next
+            For Each oPoint As cPoint In oPointsToChange
+                oPoint.Pen.Type = cPen.PenTypeEnum.Custom
             Next
             'Call pGetCurrentDesignTools.CommitUndoSnapshot()
             Call pMapInvalidate()
