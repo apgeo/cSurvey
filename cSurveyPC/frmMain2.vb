@@ -11683,6 +11683,7 @@ Friend Class frmMain2
                                         If (sLineParts(0) = "Deca" And sLineParts(1) = "Degd" And sLineParts(2) = "Clino" And sLineParts(3) = "Degd") Then
                                             bMeasureSetOk = True
                                         Else
+                                            bMeasureSetOk = False
                                             Call UIHelpers.Dialogs.Msgbox(String.Format(GetLocalizedString("main.warning3"), iRow, sLine), MsgBoxStyle.OkOnly Or MsgBoxStyle.Exclamation, GetLocalizedString("main.warningtitle"))
                                         End If
                                     End If
