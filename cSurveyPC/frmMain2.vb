@@ -10773,9 +10773,9 @@ Friend Class frmMain2
                                         Dim dDepthIn As Decimal
                                         Dim dDepthOut As Decimal
 
-                                        dDist = modNumbers.StringToDecimal(oXLSSheet.Cells(r, 2).Value)
-                                        dDirIn = modNumbers.StringToDecimal(oXLSSheet.Cells(r, 3).Value)
-                                        dDirOut = modNumbers.StringToDecimal(oXLSSheet.Cells(r, 4).Value)
+                                        dDist = modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 2).Value)
+                                        dDirIn = modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 3).Value)
+                                        dDirOut = modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 4).Value)
                                         Select Case iBearingType
                                             Case 0
                                                 dDir = (dDirIn + dDirOut) / 2.0
@@ -10785,13 +10785,13 @@ Friend Class frmMain2
                                                 dDir = dDirIn
                                         End Select
 
-                                        dDepthIn = modNumbers.StringToDecimal(oXLSSheet.Cells(r, 7).Value)
-                                        dDepthOut = modNumbers.StringToDecimal(oXLSSheet.Cells(r, 8).Value)
+                                        dDepthIn = modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 7).Value)
+                                        dDepthOut = modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 8).Value)
 
                                         If iDepthType = 0 Then
                                             'read the next line...if STD take depthin...
                                             If ("" & oXLSSheet.Cells(r + 1, 1).Value).ToUpper = "STD" Then
-                                                Dim dNextDepthIn As Decimal = modNumbers.StringToDecimal(oXLSSheet.Cells(r + 1, 7).Value)
+                                                Dim dNextDepthIn As Decimal = modNumbers.StringToDecimal("" & oXLSSheet.Cells(r + 1, 7).Value)
                                                 dDepth = modNumbers.MathRound((dNextDepthIn + dDepthOut) / 2.0, 2)
                                             Else
                                                 dDepth = dDepthOut
@@ -10832,8 +10832,8 @@ Friend Class frmMain2
 
                                             Call oFirstSegment.DataProperties.SetValue("headingIn", dDirIn)
                                             Call oFirstSegment.DataProperties.SetValue("headingOut", dDirOut)
-                                            Call oFirstSegment.DataProperties.SetValue("pitchIn", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 5).Value))
-                                            Call oFirstSegment.DataProperties.SetValue("pitchOut", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 6).Value))
+                                            Call oFirstSegment.DataProperties.SetValue("pitchIn", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 5).Value))
+                                            Call oFirstSegment.DataProperties.SetValue("pitchOut", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 6).Value))
                                             Call oFirstSegment.DataProperties.SetValue("depthIn", dDepthIn)
                                             Call oFirstSegment.DataProperties.SetValue("depthOut", dDepthOut)
 
@@ -10863,8 +10863,8 @@ Friend Class frmMain2
 
                                         Call oSegment.DataProperties.SetValue("headingIn", dDirIn)
                                         Call oSegment.DataProperties.SetValue("headingOut", dDirOut)
-                                        Call oSegment.DataProperties.SetValue("pitchIn", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 5).Value))
-                                        Call oSegment.DataProperties.SetValue("pitchOut", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 6).Value))
+                                        Call oSegment.DataProperties.SetValue("pitchIn", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 5).Value))
+                                        Call oSegment.DataProperties.SetValue("pitchOut", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 6).Value))
                                         Call oSegment.DataProperties.SetValue("depthIn", dDepthIn)
                                         Call oSegment.DataProperties.SetValue("depthOut", dDepthOut)
 
@@ -10984,9 +10984,9 @@ Friend Class frmMain2
                                     Dim dDir As Decimal
                                     Dim dDepth As Decimal
 
-                                    dDist = modNumbers.StringToDecimal(oXLSSheet.Cells(r, 10).Value)
-                                    dDir = modNumbers.StringToDecimal(oXLSSheet.Cells(r, 7).Value)
-                                    dDepth = modNumbers.StringToDecimal(oXLSSheet.Cells(r, 4).Value)
+                                    dDist = modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 10).Value)
+                                    dDir = modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 7).Value)
+                                    dDepth = modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 4).Value)
 
                                     dProgressiveDist = dDist
                                     dDist -= dLastDist
@@ -11022,11 +11022,11 @@ Friend Class frmMain2
                                         Call oFirstSegment.DataProperties.SetValue("import_source", "eron")
                                         Call oFirstSegment.DataProperties.SetValue("import_date", dNow)
 
-                                        Call oFirstSegment.DataProperties.SetValue("temperature", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 5).Value))
-                                        Call oFirstSegment.DataProperties.SetValue("battery", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 6).Value))
-                                        Call oFirstSegment.DataProperties.SetValue("pitch", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 8).Value))
-                                        Call oFirstSegment.DataProperties.SetValue("roll", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 9).Value))
-                                        Call oFirstSegment.DataProperties.SetValue("speed", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 11).Value))
+                                        Call oFirstSegment.DataProperties.SetValue("temperature", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 5).Value))
+                                        Call oFirstSegment.DataProperties.SetValue("battery", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 6).Value))
+                                        Call oFirstSegment.DataProperties.SetValue("pitch", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 8).Value))
+                                        Call oFirstSegment.DataProperties.SetValue("roll", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 9).Value))
+                                        Call oFirstSegment.DataProperties.SetValue("speed", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 11).Value))
 
                                         Call oFirstSegment.DataProperties.SetValue("row", r)
 
@@ -11052,11 +11052,11 @@ Friend Class frmMain2
                                     Call oSegment.DataProperties.SetValue("import_source", "eron")
                                     Call oSegment.DataProperties.SetValue("import_date", dNow)
 
-                                    Call oSegment.DataProperties.SetValue("temperature", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 5).Value))
-                                    Call oSegment.DataProperties.SetValue("battery", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 6).Value))
-                                    Call oSegment.DataProperties.SetValue("pitch", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 8).Value))
-                                    Call oSegment.DataProperties.SetValue("roll", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 9).Value))
-                                    Call oSegment.DataProperties.SetValue("speed", modNumbers.StringToDecimal(oXLSSheet.Cells(r, 11).Value))
+                                    Call oSegment.DataProperties.SetValue("temperature", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 5).Value))
+                                    Call oSegment.DataProperties.SetValue("battery", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 6).Value))
+                                    Call oSegment.DataProperties.SetValue("pitch", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 8).Value))
+                                    Call oSegment.DataProperties.SetValue("roll", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 9).Value))
+                                    Call oSegment.DataProperties.SetValue("speed", modNumbers.StringToDecimal("" & oXLSSheet.Cells(r, 11).Value))
 
                                     Call oSegment.DataProperties.SetValue("row", r)
 
