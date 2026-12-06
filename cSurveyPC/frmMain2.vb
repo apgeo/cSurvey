@@ -13272,6 +13272,7 @@ Friend Class frmMain2
                                                     End If
                                                     If sFlags.Contains("X") Then
                                                         bSkipSegment = True
+                                                        bExcludeSegment = True
                                                     Else
                                                         bSkipSegment = False
                                                     End If

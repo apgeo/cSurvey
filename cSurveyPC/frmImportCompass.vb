@@ -3,7 +3,7 @@
     Private Sub pSettingsLoad()
         txtPrefix.Text = My.Application.Settings.GetSetting("data.import.compass.prefix", "")
         chkCompassCreateBrachForSession.Checked = My.Application.Settings.GetSetting("data.import.compass.branchforsession", 1)
-        chkCompassImportFlagX.Checked = My.Application.Settings.GetSetting("data.import.compass.importflagx", 1)
+        chkCompassImportFlagX.Checked = My.Application.Settings.GetSetting("data.import.compass.importflagx", 0)
         chkCompassImportSSShotAsSplay.Checked = My.Application.Settings.GetSetting("data.import.compass.importssshotassplay", 0)
     End Sub
 
