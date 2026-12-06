@@ -821,7 +821,7 @@ Namespace cSurvey.Data
                     Case cDataFields.TypeEnum.Color
                         Return DirectCast(Value, Color).ToArgb
                     Case cDataFields.TypeEnum.Double, cDataFields.TypeEnum.Single, cDataFields.TypeEnum.Decimal
-                        Return modNumbers.NumberToString(Value)
+                        Return modNumbers.NumberToString(Value, "")
                     Case cDataFields.TypeEnum.Boolean
                         Return If(Value, "1", "0")
                     Case cDataFields.TypeEnum.Enum
