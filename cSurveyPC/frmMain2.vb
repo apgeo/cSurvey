@@ -11627,7 +11627,11 @@ Friend Class frmMain2
                                 Catch
                                 End Try
                             End If
-                        Loop Until sLine Like "Param *"
+                        Loop Until sLine Is Nothing OrElse sLine Like "Param *"
+                        If sLine Is Nothing Then
+                            'end of file without a Param line: there are no measures to read
+                            Call UIHelpers.Dialogs.Msgbox(GetLocalizedString("main.warning2"), MsgBoxStyle.OkOnly Or MsgBoxStyle.Exclamation, GetLocalizedString("main.warningtitle"))
+                        End If
 
                         Dim bMeasureSetOk As Boolean = True
                         Dim iRow As Integer
