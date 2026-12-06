@@ -3177,11 +3177,11 @@ Friend Class frmResurveyMain
             .Filter = GetLocalizedString("resurvey.filetypeCSV") & " (*.CSV)|*.CSV|" & GetLocalizedString("resurvey.filetypeTXT") & " (*.TXT)|*.TXT"
             .FilterIndex = 1
             If .ShowDialog = Windows.Forms.DialogResult.OK Then
-                sFilename = .FileName
-                Select Case Path.GetExtension(sFilename).ToLower
+                Dim sExportFilename As String = .FileName
+                Select Case Path.GetExtension(sExportFilename).ToLower
                     Case ".txt"
-                        Dim fi As FileInfo = New FileInfo(sFilename)
-                        Using oSw As StreamWriter = My.Computer.FileSystem.OpenTextFileWriter(sFilename, False)
+                        Dim fi As FileInfo = New FileInfo(sExportFilename)
+                        Using oSw As StreamWriter = My.Computer.FileSystem.OpenTextFileWriter(sExportFilename, False)
                             For Each oShot As cResurvey.cShot In oShots
                                 Call oSw.Write(oShot.From & vbTab)
                                 Call oSw.Write(oShot.[To] & vbTab)
@@ -3193,8 +3193,8 @@ Friend Class frmResurveyMain
                             Call oSw.Close()
                         End Using
                     Case ".csv"
-                        Dim fi As FileInfo = New FileInfo(sFilename)
-                        Using oSw As StreamWriter = My.Computer.FileSystem.OpenTextFileWriter(sFilename, False)
+                        Dim fi As FileInfo = New FileInfo(sExportFilename)
+                        Using oSw As StreamWriter = My.Computer.FileSystem.OpenTextFileWriter(sExportFilename, False)
                             For Each oShot As cResurvey.cShot In oShots
                                 Call oSw.Write(Chr(34) & oShot.From & Chr(34) & ";")
                                 Call oSw.Write(Chr(34) & oShot.[To] & Chr(34) & ";")
