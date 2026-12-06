@@ -11685,20 +11685,20 @@ Friend Class frmMain2
                                         End If
                                     End If
 
-                                    Dim sInversions() As String = sLineParts(5).Split(",")
+                                    Dim sInversions() As String = If(sLineParts.Length > 5, sLineParts(5), "").Split(",")
                                     If sInversions(0).ToLower = "inv" Then
                                         dDirInverted = -180
                                     Else
                                         dDirInverted = 0
                                     End If
-                                    If sInversions(1).ToLower = "inv" Then
+                                    If sInversions.Length > 1 AndAlso sInversions(1).ToLower = "inv" Then
                                         dInclInverted = -1
                                     Else
                                         dInclInverted = 1
                                     End If
 
                                     Dim iStartEnd As cSurvey.cSegment.SideMeasuresReferToEnum
-                                    Dim sStartEnd As String = sLineParts(6)
+                                    Dim sStartEnd As String = If(sLineParts.Length > 6, sLineParts(6), "")
                                     If sStartEnd.ToLower = "dep" Then
                                         'gestisco solo partenza, arrivo e sconosciuto vengono equiparati
                                         iStartEnd = cSegment.SideMeasuresReferToEnum.StartPoint
