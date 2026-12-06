@@ -12031,6 +12031,8 @@ Friend Class frmMain2
                         bDisabledCaveBranchChangeEvent = True
 
                         Call pSurveyProgress("import", cSurvey.cSurvey.OnProgressEventArgs.ProgressActionEnum.Begin, 0, GetLocalizedString("main.progressbegin5"), cSurvey.cSurvey.OnProgressEventArgs.ProgressOptionsEnum.ImageImport Or cSurvey.cSurvey.OnProgressEventArgs.ProgressOptionsEnum.ShowPercentage Or cSurvey.cSurvey.OnProgressEventArgs.ProgressOptionsEnum.ShowProgressWindow)
+                        Dim bSegmentsChangeEventDisabled As Boolean = False
+                        Dim bTrigpointsChangeEventDisabled As Boolean = False
                         Try
                             Dim oCaveInfos As cCaveInfos = oImportSurvey.Properties.CaveInfos
                             If frmIS.chkImportAsBranchOf.Checked Then
@@ -12110,6 +12112,7 @@ Friend Class frmMain2
                             Next
 
                             bDisableSegmentsChangeEvent.Push()
+                            bSegmentsChangeEventDisabled = True
                             Dim oImportSegments As cSegments = oImportSurvey.Segments
 
                             Call oSurvey.Properties.DataTables.Segments.MergeWith(oImportSurvey.Properties.DataTables.Segments)
@@ -12267,8 +12270,10 @@ Friend Class frmMain2
                                 End Using
                             Next
                             bDisableSegmentsChangeEvent.Pop()
+                            bSegmentsChangeEventDisabled = False
 
                             bDisableTrigpointsChangeEvent.Push()
+                            bTrigpointsChangeEventDisabled = True
                             Dim oOriginalTrigpoints As List(Of String) = oSurvey.TrigPoints.GetNames
                             Call oSurvey.TrigPoints.Rebind()
                             Dim oImportTrigpoints As cTrigPoints = oImportSurvey.TrigPoints
@@ -12299,8 +12304,11 @@ Friend Class frmMain2
                                 End If
                             Next
                             bDisableTrigpointsChangeEvent.Pop()
+                            bTrigpointsChangeEventDisabled = False
                         Catch ex As Exception
                             Call pLogAdd(ex)
+                            If bSegmentsChangeEventDisabled Then bDisableSegmentsChangeEvent.Pop()
+                            If bTrigpointsChangeEventDisabled Then bDisableTrigpointsChangeEvent.Pop()
                         End Try
 
                         'mark exclusion for shared station except first one...
