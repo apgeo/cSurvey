@@ -480,7 +480,7 @@ Namespace cSurvey.Calculate.Plot
 
         Friend Sub ReverseData(ByVal Segment As cSegment)
             With Segment
-                oSourceData.SetData(.[To], .[From], .GetDistance, - .GetInclination, .GetBearing - 180, .Direction, True)
+                oSourceData.SetData(.[To], .[From], .GetDistance, - .GetInclination, .GetBearing - If(.GetBearingType = cSegment.BearingTypeEnum.CentesimalDegree, 200, 180), .Direction, True)
             End With
             Call oData.SetData(oSourceData.From, oSourceData.To, oSourceData.Direction, oSourceData.Reversed)
         End Sub
