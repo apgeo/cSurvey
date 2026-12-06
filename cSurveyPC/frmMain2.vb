@@ -11204,7 +11204,7 @@ Friend Class frmMain2
 
                                         If bZeroSymbol Then
                                             For c As Integer = iFirstColumn To iLastColumn
-                                                If oXLSSheet.Cells(r, c).Value.ToString = sZeroSymbol Then
+                                                If oXLSSheet.Cells(r, c).Value IsNot Nothing AndAlso oXLSSheet.Cells(r, c).Value.ToString = sZeroSymbol Then
                                                     oXLSSheet.Cells(r, c).Value = 0
                                                 End If
                                             Next
