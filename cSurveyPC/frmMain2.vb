@@ -11639,9 +11639,15 @@ Friend Class frmMain2
                         Dim dInclInverted As Decimal = 1
                         Dim iDirection As cSurvey.cSurvey.DirectionEnum = cSurvey.cSurvey.DirectionEnum.Right
 
+                        Dim bFirstParamLine As Boolean = True
                         Do Until sr.EndOfStream
                             Call pSurveyProgress("import", cSurvey.cSurvey.OnProgressEventArgs.ProgressActionEnum.Progress, sr.BaseStream.Position / sr.BaseStream.Length, GetLocalizedString("main.progress1"))
-                            sLine = sr.ReadLine
+                            If bFirstParamLine Then
+                                'the first Param line has already been read by the header loop: process it before reading on
+                                bFirstParamLine = False
+                            Else
+                                sLine = sr.ReadLine
+                            End If
                             If sLine.StartsWith("[Configuration") Or sLine.StartsWith("[Setup") Then
                                 Do Until sr.EndOfStream
                                     sLine = sr.ReadLine()
@@ -11702,7 +11708,8 @@ Friend Class frmMain2
                                         iStartEnd = cSegment.SideMeasuresReferToEnum.EndPoint
                                     End If
 
-                                    Dim sColor As String = sLineParts(7)
+                                    'some Param lines (e.g. from VisualTopo 4.9) have no side measures reference and end with the color
+                                    Dim sColor As String = If(sLineParts.Length > 7, sLineParts(7), "Std")
                                     If sColor = "Std" Then
                                         oColor = oStandardColor
                                     Else
