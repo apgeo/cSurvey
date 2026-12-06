@@ -492,7 +492,7 @@ Namespace cSurvey
                 Call oXmlSession.SetAttribute("designer", sDesigner)
             End If
 
-            If sNote < "" Then
+            If sNote <> "" Then
                 Call oXmlSession.SetAttribute("note", sNote)
             End If
 
