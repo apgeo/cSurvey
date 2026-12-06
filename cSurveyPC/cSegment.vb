@@ -1416,13 +1416,13 @@ Namespace cSurvey
             Dim dBearing As Decimal = oCurrentData.Bearing
             If oCurrentData.Session = "" OrElse Not oSurvey.Properties.Sessions.Contains(oCurrentData.Session) Then
                 If oSurvey.Properties.BearingDirection = MeasureDirectionEnum.Inverted Then
-                    Return dBearing - 180
+                    Return dBearing - If(GetBearingType() = BearingTypeEnum.CentesimalDegree, 200, 180)
                 Else
                     Return dBearing
                 End If
             Else
                 If oSurvey.Properties.Sessions(oCurrentData.Session).BearingDirection = MeasureDirectionEnum.Inverted Then
-                    Return dBearing - 180
+                    Return dBearing - If(GetBearingType() = BearingTypeEnum.CentesimalDegree, 200, 180)
                 Else
                     Return dBearing
                 End If
