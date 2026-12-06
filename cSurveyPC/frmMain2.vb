@@ -16539,12 +16539,12 @@ Friend Class frmMain2
             oGalleryIndex = cSingsImportHelper.CreateIndex(oGallery)
         End If
         If oGalleryIndex.ContainsKey(Args.Sign) Then
-            sFilename = oGalleryIndex(Args.Sign)
-            If sFilename.StartsWith("file://") Then
-                Args.Filename = sFilename.Substring(7)
+            Dim sGalleryFilename As String = oGalleryIndex(Args.Sign)
+            If sGalleryFilename.StartsWith("file://") Then
+                Args.Filename = sGalleryFilename.Substring(7)
                 Args.DataFormat = cIItemClipartBase.cClipartDataFormatEnum.SVGFile
-            ElseIf sFilename.StartsWith("id://") Then
-                Args.Filename = sFilename.Substring(5)
+            ElseIf sGalleryFilename.StartsWith("id://") Then
+                Args.Filename = sGalleryFilename.Substring(5)
                 Args.DataFormat = cIItemClipartBase.cClipartDataFormatEnum.SVGResource
             End If
         End If
