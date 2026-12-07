@@ -11316,7 +11316,11 @@ Friend Class frmMain2
 
                 Dim oOptions As cTherion.cTherionImportOptions = New cTherion.cTherionImportOptions(sPrefix, oCave, oBranch, bImportAsNewCave, bImportLineOfComment)
 
-                Call cTherion.Import(oSurvey, Filename, oOptions)
+                Try
+                    Call cTherion.Import(oSurvey, Filename, oOptions)
+                Catch ex As Exception
+                    Call pLogAdd(ex)
+                End Try
 
                 bDisableSegmentsChangeEvent.pop()
                 bDisableTrigpointsChangeEvent.Pop()
