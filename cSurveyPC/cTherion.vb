@@ -452,7 +452,7 @@ Public Class cTherion
                                 If sLineParts(1) = "normal" Then
                                     Dim oData As cData = New cData(TherionDataType.Normal)
                                     For iData As Integer = 2 To sLineParts.Count - 1
-                                        oData.Fields.Add(sLineParts(iData))
+                                        oData.Fields.Add(pGetDataField(sLineParts(iData)))
                                     Next
                                     'TODO: support back/noback cases
                                     If oData.Fields.Contains("backcompass") Then
@@ -466,7 +466,7 @@ Public Class cTherion
                                 ElseIf sLineParts(1) = "dimensions" Then
                                     Dim oData As cData = New cData(TherionDataType.Dimensions)
                                     For iData As Integer = 2 To sLineParts.Count - 1
-                                        oData.Fields.Add(sLineParts(iData))
+                                        oData.Fields.Add(pGetDataField(sLineParts(iData)))
                                     Next
                                     Call Importer.DataBySession.Add(oSession, oData)
                                 End If
@@ -809,6 +809,28 @@ Public Class cTherion
             Loop
         End Using
     End Sub
+
+    Private Shared Function pGetDataField(Field As String) As String
+        'synonyms Therion accepts in a data line, read under the names used for the readings
+        Select Case Field
+            Case "tape"
+                Return "length"
+            Case "bearing"
+                Return "compass"
+            Case "gradient"
+                Return "clino"
+            Case "backbearing"
+                Return "backcompass"
+            Case "backgradient"
+                Return "backclino"
+            Case "ceiling"
+                Return "up"
+            Case "floor"
+                Return "down"
+            Case Else
+                Return Field
+        End Select
+    End Function
 
     Private Shared Function pSetShotNotes(Segment As cSegment, LineParts As String())
         If LineParts.Contains("#") Then
