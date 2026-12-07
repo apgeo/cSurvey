@@ -906,7 +906,7 @@ Module modExport
                                 Call st.Write(modText.AlignLeft("", 12))
                                 Dim sDistance As Single = modConversion.ConvertSegmentToBaseDistance(oSegment.Distance, oSegment)
                                 Call st.Write(modText.AlignRight(modText.FormatNumber(sDistance, "0.00"), 7) & " " & modText.AlignRight(modText.FormatNumber(oSegment.Bearing, "0.00"), 7) & " " & modText.AlignRight(modText.FormatNumber(oSegment.Inclination, "0.00"), 7))
-                                Call st.Write(modText.AlignRight(modText.FormatNumber(oSegment.Left, "0.00"), 7) & modText.AlignRight(modText.FormatNumber(oSegment.Right, "0.00"), 7) & modText.AlignRight(modText.FormatNumber(oSegment.Up, "0.00"), 7) & modText.AlignRight(modText.FormatNumber(oSegment.Down, "0.00"), 7))
+                                Call st.Write(modText.AlignRight(modText.FormatNumber(oSegment.GetBaseLeft, "0.00"), 7) & modText.AlignRight(modText.FormatNumber(oSegment.GetBaseRight, "0.00"), 7) & modText.AlignRight(modText.FormatNumber(oSegment.GetBaseUp, "0.00"), 7) & modText.AlignRight(modText.FormatNumber(oSegment.GetBaseDown, "0.00"), 7))
                                 Call st.Write(" " & "N" & " " & If(oSegment.Exclude, "E", "I"))
                                 Call st.WriteLine()
                             End If
