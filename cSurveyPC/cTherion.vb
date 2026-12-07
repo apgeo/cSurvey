@@ -508,7 +508,7 @@ Public Class cTherion
                                     oUnits.Add(sLineParts(iUnit))
                                 Next
                                 'length, tape, bearing, compass, gradient, clino, counter, depth, x, y, z, position, easting, dx, northing,
-                                If oUnits.Contains("clino") Then
+                                If oUnits.Contains("clino") OrElse oUnits.Contains("gradient") Then
                                     Select Case sUnit.ToLower
                                         Case "degree", "degrees", "deg"
                                             oSession.InclinationType = cSegment.InclinationTypeEnum.DecimalDegree
@@ -521,7 +521,7 @@ Public Class cTherion
                                             Survey.RaiseOnLogEvent(cSurvey.cSurvey.LogEntryType.Warning, "Unsupported unit " & sUnit & " for inclination in " & Filename)
                                     End Select
                                 End If
-                                If oUnits.Contains("bearing") Then
+                                If oUnits.Contains("bearing") OrElse oUnits.Contains("compass") Then
                                     Select Case sUnit.ToLower
                                         Case "degree", "degrees", "deg"
                                             oSession.BearingType = cSegment.BearingTypeEnum.DecimalDegree
@@ -532,7 +532,7 @@ Public Class cTherion
                                             Survey.RaiseOnLogEvent(cSurvey.cSurvey.LogEntryType.Warning, "Unsupported unit " & sUnit & " for bearing in " & Filename)
                                     End Select
                                 End If
-                                If oUnits.Contains("length") Then
+                                If oUnits.Contains("length") OrElse oUnits.Contains("tape") Then
                                     Select Case sUnit.ToLower
                                         Case "meter", "meters", "m"
                                             oSession.DistanceType = cSegment.DistanceTypeEnum.Meters
