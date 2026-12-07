@@ -743,9 +743,9 @@ Public Class cTherion
                                                     oSegment.Bearing = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("backcompass"))) * oFactor.GetFactor("bearing")
                                                 End If
                                                 If oData.Fields.Contains("clino") Then
-                                                    oSegment.Inclination = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("clino"))) * oFactor.GetFactor("inclination")
+                                                    oSegment.Inclination = pGetClino(Survey, oSession, sData(oData.Fields.IndexOf("clino")), Filename, iRow) * oFactor.GetFactor("inclination")
                                                 ElseIf oData.Fields.Contains("backclino") Then
-                                                    oSegment.Inclination = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("backclino"))) * oFactor.GetFactor("inclination")
+                                                    oSegment.Inclination = pGetClino(Survey, oSession, sData(oData.Fields.IndexOf("backclino")), Filename, iRow) * oFactor.GetFactor("inclination")
                                                 End If
                                                 oSegment.Splay = True
                                             End If
@@ -759,9 +759,9 @@ Public Class cTherion
                                                 oSegment.Bearing = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("backcompass"))) * oFactor.GetFactor("bearing")
                                             End If
                                             If oData.Fields.Contains("clino") Then
-                                                oSegment.Inclination = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("clino"))) * oFactor.GetFactor("inclination")
+                                                oSegment.Inclination = pGetClino(Survey, oSession, sData(oData.Fields.IndexOf("clino")), Filename, iRow) * oFactor.GetFactor("inclination")
                                             ElseIf oData.Fields.Contains("backclino") Then
-                                                oSegment.Inclination = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("backclino"))) * oFactor.GetFactor("inclination")
+                                                oSegment.Inclination = pGetClino(Survey, oSession, sData(oData.Fields.IndexOf("backclino")), Filename, iRow) * oFactor.GetFactor("inclination")
                                             End If
                                             Select Case Importer.LastExtend
                                                 Case TherionExtend.Right
@@ -846,6 +846,22 @@ Public Class cTherion
                 Segment.Note = sComment
             End If
         End If
+    End Function
+
+    Private Shared Function pGetClino(Survey As cSurveyPC.cSurvey.cSurvey, Session As cSession, Value As String, Filename As String, Row As Integer) As Decimal
+        'Therion writes a vertical shot as up or down instead of a number
+        Select Case Value.ToLower
+            Case "up", "down"
+                If Session.InclinationType = cSegment.InclinationTypeEnum.Percentage Then
+                    Survey.RaiseOnLogEvent(cSurvey.cSurvey.LogEntryType.Warning, "Vertical shot (" & Value & ") cannot be stored as a percentage in " & Filename & "[" & Row & "]")
+                    Return 0
+                Else
+                    Dim dVertical As Decimal = If(Session.InclinationType = cSegment.InclinationTypeEnum.CentesimalDegree, 100D, 90D)
+                    Return If(Value.ToLower = "up", dVertical, -dVertical)
+                End If
+            Case Else
+                Return modNumbers.StringToDecimal(Value)
+        End Select
     End Function
 
     Private Shared Function pGetLRUD(Value As String, Factor As cFactor, Measure As String, Session As cSession) As Decimal
