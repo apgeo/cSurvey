@@ -1685,11 +1685,20 @@ Namespace cSurvey.Calculate
                             Call modExport.TherionCreateConfig(oSurvey, sTempConfigFilename, sTempThInputFilename, sExportCommand)
 
                             Dim sThIni As String = My.Application.Settings.GetSetting("therion.inipath", "")
-                            Dim iExitCode As Integer = modMain.ExecuteTherion(sThProcess, sThIni, Chr(34) & sTempConfigFilename & Chr(34) & " -l " & Chr(34) & sTempThLogFilename & Chr(34), AddressOf pProcessOutputHandler)
+                            Dim iExitCode As Integer
+                            Try
+                                iExitCode = modMain.ExecuteTherion(sThProcess, sThIni, Chr(34) & sTempConfigFilename & Chr(34) & " -l " & Chr(34) & sTempThLogFilename & Chr(34), AddressOf pProcessOutputHandler)
+                            Catch ex As Exception
+                                'therion not started (wrong path) or aborted by the user
+                                Throw New cCalculateTherionException(ex.Message)
+                            End Try
 
                             Call oGMD.Clear()
                             Call oRs.Clear()
 
+                            If Not My.Computer.FileSystem.FileExists(sTempThLogFilename) Then
+                                Throw New cCalculateTherionException(String.Format(modMain.GetLocalizedString("calculate.textpart23"), iExitCode))
+                            End If
                             Dim oLogLines As List(Of String) = My.Computer.FileSystem.ReadAllText(sTempThLogFilename).Split({vbCrLf}, StringSplitOptions.None).ToList
 
                             Dim bLoopErrors As Boolean
@@ -1755,6 +1764,14 @@ Namespace cSurvey.Calculate
                                     End If
                                 End If
                             Next
+
+                            'therion failed without an error line in the log, or did not write the plt (it writes none if there are no shots)
+                            If iExitCode <> 0 Then
+                                Throw New cCalculateTherionException(String.Format(modMain.GetLocalizedString("calculate.textpart23"), iExitCode))
+                            End If
+                            If oSegmentsColl.Any(Function(oSegment) oSegment.IsValid AndAlso Not oSegment.IsSelfDefined AndAlso Not oSegment.Splay) AndAlso Not My.Computer.FileSystem.FileExists(sTempThOutputFilename) Then
+                                Throw New cCalculateTherionException(String.Format(modMain.GetLocalizedString("calculate.textpart23"), iExitCode))
+                            End If
 
                             Call pCompassPltImportFrom(sTempThOutputFilename, oOutputdictionary)
 
