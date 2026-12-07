@@ -770,7 +770,7 @@ Public Class cTherion
                                         End If
                                     ElseIf oData.Type = TherionDataType.Dimensions Then
                                         oSegment.From = Options.StationPrefix & sData(oData.Fields.IndexOf("station")) & "@" & sName
-                                        oSegment.To = Options.StationPrefix & oSegment.From
+                                        oSegment.To = oSegment.From
                                         If oData.Fields.Contains("left") Then
                                             oSegment.Left = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("left"))) * oFactor.GetFactor("distance")
                                         End If
