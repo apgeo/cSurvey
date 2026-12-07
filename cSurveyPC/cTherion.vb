@@ -468,6 +468,7 @@ Public Class cTherion
                                     For iData As Integer = 2 To sLineParts.Count - 1
                                         oData.Fields.Add(sLineParts(iData))
                                     Next
+                                    If Importer.DataBySession.ContainsKey(oSession) Then Importer.DataBySession.Remove(oSession)
                                     Call Importer.DataBySession.Add(oSession, oData)
                                 End If
                             Case "explo-team"
