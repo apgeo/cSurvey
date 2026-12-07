@@ -455,10 +455,10 @@ Public Class cTherion
                                         oData.Fields.Add(sLineParts(iData))
                                     Next
                                     'TODO: support back/noback cases
-                                    If oData.Fields.Contains("backcompass") Then
+                                    If oData.Fields.Contains("backcompass") AndAlso Not oData.Fields.Contains("compass") Then
                                         oSession.BearingDirection = cSegment.MeasureDirectionEnum.Inverted
                                     End If
-                                    If oData.Fields.Contains("backclino") Then
+                                    If oData.Fields.Contains("backclino") AndAlso Not oData.Fields.Contains("clino") Then
                                         oSession.InclinationDirection = cSegment.MeasureDirectionEnum.Inverted
                                     End If
                                     If Importer.DataBySession.ContainsKey(oSession) Then Importer.DataBySession.Remove(oSession)
