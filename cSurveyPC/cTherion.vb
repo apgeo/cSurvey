@@ -563,6 +563,29 @@ Public Class cTherion
                                 '            Debug.Print("TH:UNITS: unsupported unit " & sUnit & " for distance")
                                 '    End Select
                                 'End If
+                                If oUnits.Contains("left") OrElse oUnits.Contains("right") OrElse oUnits.Contains("up") OrElse oUnits.Contains("down") OrElse oUnits.Contains("ceiling") OrElse oUnits.Contains("floor") OrElse oUnits.Contains("dimensions") Then
+                                    'left/right/up/down have their own unit in Therion (meters if not given), not the length one: keep it as meters per unit
+                                    Dim dLRUDFactor As Decimal = 0D
+                                    Select Case sUnit.ToLower
+                                        Case "meter", "meters", "m"
+                                            dLRUDFactor = 1D
+                                        Case "cm", "centimeters"
+                                            dLRUDFactor = 0.01D
+                                        Case "feet", "feets", "ft"
+                                            dLRUDFactor = 0.3048D
+                                        Case "yard", "yards", "yd"
+                                            dLRUDFactor = 0.9144D
+                                        Case Else
+                                            Debug.Print("TH:UNITS: unsupported unit " & sUnit & " for left/right/up/down")
+                                            Survey.RaiseOnLogEvent(cSurvey.cSurvey.LogEntryType.Warning, "Unsupported unit " & sUnit & " for left/right/up/down in " & Filename)
+                                    End Select
+                                    If dLRUDFactor <> 0D Then
+                                        If oUnits.Contains("left") OrElse oUnits.Contains("dimensions") Then Importer.FactorBySession(oSession).SetFactor("left", dLRUDFactor)
+                                        If oUnits.Contains("right") OrElse oUnits.Contains("dimensions") Then Importer.FactorBySession(oSession).SetFactor("right", dLRUDFactor)
+                                        If oUnits.Contains("up") OrElse oUnits.Contains("ceiling") OrElse oUnits.Contains("dimensions") Then Importer.FactorBySession(oSession).SetFactor("up", dLRUDFactor)
+                                        If oUnits.Contains("down") OrElse oUnits.Contains("floor") OrElse oUnits.Contains("dimensions") Then Importer.FactorBySession(oSession).SetFactor("down", dLRUDFactor)
+                                    End If
+                                End If
                             Case "input"
                                 'jump to another file...
                                 Dim sFilename As String = sLineParts(1)
@@ -749,16 +772,16 @@ Public Class cTherion
                                                     oSegment.Direction = cSurvey.cSurvey.DirectionEnum.Vertical
                                             End Select
                                             If oData.Fields.Contains("left") Then
-                                                oSegment.Left = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("left"))) * oFactor.GetFactor("distance")
+                                                oSegment.Left = pGetLRUD(sData(oData.Fields.IndexOf("left")), oFactor, "left", oSession)
                                             End If
                                             If oData.Fields.Contains("right") Then
-                                                oSegment.Right = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("right"))) * oFactor.GetFactor("distance")
+                                                oSegment.Right = pGetLRUD(sData(oData.Fields.IndexOf("right")), oFactor, "right", oSession)
                                             End If
                                             If oData.Fields.Contains("up") Then
-                                                oSegment.Up = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("up"))) * oFactor.GetFactor("distance")
+                                                oSegment.Up = pGetLRUD(sData(oData.Fields.IndexOf("up")), oFactor, "up", oSession)
                                             End If
                                             If oData.Fields.Contains("down") Then
-                                                oSegment.Down = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("down"))) * oFactor.GetFactor("distance")
+                                                oSegment.Down = pGetLRUD(sData(oData.Fields.IndexOf("down")), oFactor, "down", oSession)
                                             End If
                                             oSegment.Duplicate = Importer.LastDuplicate
                                             Importer.LastDuplicate = False
@@ -771,16 +794,16 @@ Public Class cTherion
                                         oSegment.From = Options.StationPrefix & sData(oData.Fields.IndexOf("station")) & "@" & sName
                                         oSegment.To = Options.StationPrefix & oSegment.From
                                         If oData.Fields.Contains("left") Then
-                                            oSegment.Left = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("left"))) * oFactor.GetFactor("distance")
+                                            oSegment.Left = pGetLRUD(sData(oData.Fields.IndexOf("left")), oFactor, "left", oSession)
                                         End If
                                         If oData.Fields.Contains("right") Then
-                                            oSegment.Right = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("right"))) * oFactor.GetFactor("distance")
+                                            oSegment.Right = pGetLRUD(sData(oData.Fields.IndexOf("right")), oFactor, "right", oSession)
                                         End If
                                         If oData.Fields.Contains("up") Then
-                                            oSegment.Up = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("up"))) * oFactor.GetFactor("distance")
+                                            oSegment.Up = pGetLRUD(sData(oData.Fields.IndexOf("up")), oFactor, "up", oSession)
                                         End If
                                         If oData.Fields.Contains("down") Then
-                                            oSegment.Down = modNumbers.StringToDecimal(sData(oData.Fields.IndexOf("down"))) * oFactor.GetFactor("distance")
+                                            oSegment.Down = pGetLRUD(sData(oData.Fields.IndexOf("down")), oFactor, "down", oSession)
                                         End If
                                     End If
                                     Call pSetShotNotes(oSegment, sLineParts)
@@ -823,6 +846,19 @@ Public Class cTherion
                 Segment.Note = sComment
             End If
         End If
+    End Function
+
+    Private Shared Function pGetLRUD(Value As String, Factor As cFactor, Measure As String, Session As cSession) As Decimal
+        'value in meters (see units left/right/up/down), then in the session's distance unit
+        Dim dValue As Decimal = modNumbers.StringToDecimal(Value) * Factor.GetFactor(Measure)
+        Select Case Session.DistanceType
+            Case cSegment.DistanceTypeEnum.Feet
+                Return modConversion.MetersToFeet(dValue)
+            Case cSegment.DistanceTypeEnum.Yards
+                Return modConversion.MetersToYards(dValue)
+            Case Else
+                Return dValue
+        End Select
     End Function
 
     Public Shared Sub Import(Survey As cSurveyPC.cSurvey.cSurvey, Filename As String, Options As cTherionImportOptions)
