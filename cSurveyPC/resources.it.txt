@@ -1170,6 +1170,7 @@ main.filetypecSurveyXLSX=File di Microsoft Excel esportato da cSurvey
 
 calculate.textpart22=Errore: l'origine è orfana
 calculate.textpart23=Therion did not complete the calculation (exit code {0}). See the log for details.
+calculate.textpart24=Therion did not return a position for these stations (without "Use station dictionary" Therion keeps only the first 8 characters of a station name):
 
 main.textpart182=La versione di Therion è datata e sul sito è disponibile una versione più aggiornata.
 main.textpart183=Ultima versione online: 

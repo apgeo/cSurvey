@@ -1166,6 +1166,7 @@ main.filetypecSurveyXLSX=Microsoft Excel files from cSurvey
 
 calculate.textpart22=Error: origin is orphaned
 calculate.textpart23=Therion did not complete the calculation (exit code {0}). See the log for details.
+calculate.textpart24=Therion did not return a position for these stations (without "Use station dictionary" Therion keeps only the first 8 characters of a station name):
 
 main.textpart182=Therion version is old and there is an updated version available on Therion website.
 main.textpart183=Last online version: 

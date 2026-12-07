@@ -719,10 +719,10 @@ Namespace cSurvey.Calculate
             End Try
         End Function
 
-        Private Sub pCompassPltImportFrom(ByVal Filename As String, Optional ByVal Dictionary As IDictionary(Of String, String) = Nothing)
+        Private Function pCompassPltImportFrom(ByVal Filename As String, Optional ByVal Dictionary As IDictionary(Of String, String) = Nothing) As HashSet(Of String)
+            Dim oProcessed As HashSet(Of String) = New HashSet(Of String)
             If My.Computer.FileSystem.FileExists(Filename) Then
                 'Dim bLogVerbose As Boolean = My.Application.Settings.GetSetting("debug.log.verbose", False)
-                Dim oProcessed As HashSet(Of String) = New HashSet(Of String)
                 Using sr As StreamReader = My.Computer.FileSystem.OpenTextFileReader(Filename)
                     Do Until sr.EndOfStream
                         Dim sPart As String() = sr.ReadLine.Trim.Split(vbTab)
@@ -770,7 +770,8 @@ Namespace cSurvey.Calculate
                 '    Call oTPs(sProcessed).MoveBy(sOffSetX, sOffsetY, sOffsetZ)
                 'Next
             End If
-        End Sub
+            Return oProcessed
+        End Function
 
         Private Sub pCompassImportFromProcessEquate(Processed As HashSet(Of String), TrigPoint As Calculate.cTrigPoint, X As Decimal, Y As Decimal, Z As Decimal)
             With TrigPoint
@@ -1773,7 +1774,12 @@ Namespace cSurvey.Calculate
                                 Throw New cCalculateTherionException(String.Format(modMain.GetLocalizedString("calculate.textpart23"), iExitCode))
                             End If
 
-                            Call pCompassPltImportFrom(sTempThOutputFilename, oOutputdictionary)
+                            Dim oPlacedStations As HashSet(Of String) = pCompassPltImportFrom(sTempThOutputFilename, oOutputdictionary)
+                            'every station of a shot sent to therion has to come back from the plt (therion cuts plt station names to 8 characters)
+                            Dim oMissingStations As List(Of String) = oSegmentsColl.Where(Function(oSegment) oSegment.IsValid AndAlso Not oSegment.IsSelfDefined AndAlso Not oSegment.Splay).SelectMany(Function(oSegment) {oSegment.From, oSegment.To}).Distinct.Where(Function(sStation) Not oPlacedStations.Contains(sStation)).ToList
+                            If oMissingStations.Count > 0 Then
+                                Throw New cCalculateTrigpointsException(modMain.GetLocalizedString("calculate.textpart24"), oMissingStations.Where(Function(sStation) oSurvey.TrigPoints.Contains(sStation)).Select(Function(sStation) oSurvey.TrigPoints(sStation)).ToList)
+                            End If
 
                             'remove meridian convergence to keep north always up
                             If iLegacyCalculation = 0 Then Call oTPs.PlanRotate(-oGMD.MeridianConvergence)
