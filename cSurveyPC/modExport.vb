@@ -897,7 +897,7 @@ Module modExport
                                         Case Else
                                             sLRUDRef = "Inc"
                                     End Select
-                                    Call st.WriteLine("Param Deca " & GetVTopoBearingMeasure(oSession.BearingType) & " Clino " & GetVTopoInclinationMeasure(oSession.InclinationType) & " 0.0000 Dir,Dir,Dir " & sLRUDRef & " Std")
+                                    Call st.WriteLine("Param Deca " & GetVTopoBearingMeasure(oSession.BearingType) & " Clino " & GetVTopoInclinationMeasure(oSession.InclinationType) & " 0.0000 " & If(oSegment.GetBearingDirection = cSegment.MeasureDirectionEnum.Inverted, "Inv", "Dir") & "," & If(oSegment.GetInclinationDirection = cSegment.MeasureDirectionEnum.Inverted, "Inv", "Dir") & ",Dir " & sLRUDRef & " Std")
                                     bFirst = False
                                 End If
                                 sFrom = DictionaryTranslate(Dictionary, oSegment.[From])
