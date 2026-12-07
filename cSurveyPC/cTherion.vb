@@ -375,7 +375,7 @@ Public Class cTherion
                                     Dim oCave As cICaveInfoBranches
                                     If Options.Cave Is Nothing Then
                                         If Options.ImportAsNewcave Then
-                                            Dim sFinalName As String = Options.Cave.Branches.GetUniqueName(sName)
+                                            Dim sFinalName As String = Survey.Properties.CaveInfos.GetUniqueName(sName)
                                             oCave = Survey.Properties.CaveInfos.Add(sFinalName)
                                         Else
                                             If Survey.Properties.CaveInfos.Contains(sName) Then
