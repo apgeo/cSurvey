@@ -507,6 +507,16 @@ Public Class cTherion
                                 For iUnit As Integer = 1 To sLineParts.Length - 2
                                     oUnits.Add(sLineParts(iUnit))
                                 Next
+                                'optional scale factor before the unit (units tape 2 feet): every reading counts that many units
+                                Dim dScale As Decimal = 1D
+                                If oUnits.Count > 1 AndAlso Decimal.TryParse(oUnits(oUnits.Count - 1), Globalization.NumberStyles.Float, Globalization.CultureInfo.InvariantCulture, dScale) Then
+                                    Call oUnits.RemoveAt(oUnits.Count - 1)
+                                    If oUnits.Contains("clino") OrElse oUnits.Contains("gradient") OrElse oUnits.Contains("bearing") OrElse oUnits.Contains("compass") Then
+                                        Survey.RaiseOnLogEvent(cSurvey.cSurvey.LogEntryType.Warning, "Unsupported scale factor " & dScale & " for angles in " & Filename)
+                                    End If
+                                Else
+                                    dScale = 1D
+                                End If
                                 'length, tape, bearing, compass, gradient, clino, counter, depth, x, y, z, position, easting, dx, northing,
                                 If oUnits.Contains("clino") OrElse oUnits.Contains("gradient") Then
                                     Select Case sUnit.ToLower
@@ -536,13 +546,16 @@ Public Class cTherion
                                     Select Case sUnit.ToLower
                                         Case "meter", "meters", "m"
                                             oSession.DistanceType = cSegment.DistanceTypeEnum.Meters
+                                            Importer.FactorBySession(oSession).SetFactor("distance", dScale)
                                         Case "cm", "centimeters"
                                             oSession.DistanceType = cSegment.DistanceTypeEnum.Meters
-                                            Importer.FactorBySession(oSession).SetFactor("distance", 0.01D)
+                                            Importer.FactorBySession(oSession).SetFactor("distance", 0.01D * dScale)
                                         Case "feet", "feets", "ft"
                                             oSession.DistanceType = cSegment.DistanceTypeEnum.Feet
+                                            Importer.FactorBySession(oSession).SetFactor("distance", dScale)
                                         Case "yard", "yards", "yd"
                                             oSession.DistanceType = cSegment.DistanceTypeEnum.Yards
+                                            Importer.FactorBySession(oSession).SetFactor("distance", dScale)
                                         Case Else
                                             Debug.Print("TH:UNITS: unsupported unit " & sUnit & " for distance")
                                             Survey.RaiseOnLogEvent(cSurvey.cSurvey.LogEntryType.Warning, "Unsupported unit " & sUnit & " for distance in " & Filename)
@@ -579,6 +592,7 @@ Public Class cTherion
                                             Debug.Print("TH:UNITS: unsupported unit " & sUnit & " for left/right/up/down")
                                             Survey.RaiseOnLogEvent(cSurvey.cSurvey.LogEntryType.Warning, "Unsupported unit " & sUnit & " for left/right/up/down in " & Filename)
                                     End Select
+                                    dLRUDFactor = dLRUDFactor * dScale
                                     If dLRUDFactor <> 0D Then
                                         If oUnits.Contains("left") OrElse oUnits.Contains("dimensions") Then Importer.FactorBySession(oSession).SetFactor("left", dLRUDFactor)
                                         If oUnits.Contains("right") OrElse oUnits.Contains("dimensions") Then Importer.FactorBySession(oSession).SetFactor("right", dLRUDFactor)
