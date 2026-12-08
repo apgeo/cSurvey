@@ -1776,7 +1776,7 @@ Friend Class frmPreview
     Private Sub picExport_MouseWheel(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles picExport.MouseWheel
         Dim iVal As Integer = e.Delta / 120
         Dim iAbs As Integer = Math.Abs(iVal)
-        Dim iSegno As Integer = iVal / iAbs
+        Dim iSegno As Integer = If(iAbs <> 0, iVal / iAbs, 0)
         If (iAbs < 20) AndAlso (((iSegno > 0) AndAlso (sViewZoom > 0.1F)) OrElse ((iSegno < 0) AndAlso (sViewZoom < 100.0F))) Then
             For j As Integer = 1 To iAbs
                 If iSegno > 0 Then
