@@ -1174,5 +1174,15 @@ main.textpart182=La versione di Therion è datata e sul sito è disponibile una 
 main.textpart183=Ultima versione online: 
 main.textpart184=Impossibile controllare online l'ultima versione di Therion. Controlla manualmente sul sito di Therion la presenza di una versione più aggiornata.
 main.textpart185=Stai utilizzando l'ultima versione di Therion.
+main.textpart186=Data format
+main.textpart187=Distance unit
+main.textpart188=Bearing unit
+main.textpart189=Bearing direction
+main.textpart190=Inclination unit
+main.textpart191=Inclination direction
+main.textpart192=Depth type
+main.textpart193=North
+main.textpart194=Side measures
+main.textpart195=Side measures refer to
 
 resurvey.filetypeCRESURVEYWORKSPACE=File workspace di cSurvey resurvey

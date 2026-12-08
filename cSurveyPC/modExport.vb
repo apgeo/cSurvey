@@ -1659,6 +1659,8 @@ Module modExport
                 r = 2
                 Dim oXLSSession As OfficeOpenXml.ExcelWorksheet = oXLS.Workbook.Worksheets(3)
                 If oXLSSession IsNot Nothing Then
+                    'units and directions of the sessions are written only by newer versions: older files keep the survey defaults
+                    Dim bSessionMeasures As Boolean = ("" & oXLSSession.Cells(1, 8).Value) <> ""
                     Do
                         c = 1
                         Dim sSessionID As String = "" & oXLSSession.Cells(r, c).Value
@@ -1673,6 +1675,21 @@ Module modExport
                         oSession.Club = oXLSSession.Cells(r, pExcelNextColumn(c)).Value
                         oSession.Team = oXLSSession.Cells(r, pExcelNextColumn(c)).Value
                         oSession.Designer = oXLSSession.Cells(r, pExcelNextColumn(c)).Value
+                        If bSessionMeasures Then
+                            oSession.DataFormat = pGetExcelEnumValue(oXLSSession.Cells(r, pExcelNextColumn(c)).Value, GetType(cSegment.DataFormatEnum), oSession.DataFormat)
+                            oSession.DistanceType = pGetExcelEnumValue(oXLSSession.Cells(r, pExcelNextColumn(c)).Value, GetType(cSegment.DistanceTypeEnum), oSession.DistanceType)
+                            oSession.BearingType = pGetExcelEnumValue(oXLSSession.Cells(r, pExcelNextColumn(c)).Value, GetType(cSegment.BearingTypeEnum), oSession.BearingType)
+                            oSession.BearingDirection = pGetExcelEnumValue(oXLSSession.Cells(r, pExcelNextColumn(c)).Value, GetType(cSegment.MeasureDirectionEnum), oSession.BearingDirection)
+                            oSession.InclinationType = pGetExcelEnumValue(oXLSSession.Cells(r, pExcelNextColumn(c)).Value, GetType(cSegment.InclinationTypeEnum), oSession.InclinationType)
+                            oSession.InclinationDirection = pGetExcelEnumValue(oXLSSession.Cells(r, pExcelNextColumn(c)).Value, GetType(cSegment.MeasureDirectionEnum), oSession.InclinationDirection)
+                            oSession.DepthType = pGetExcelEnumValue(oXLSSession.Cells(r, pExcelNextColumn(c)).Value, GetType(cSegment.DepthTypeEnum), oSession.DepthType)
+                            oSession.NordType = pGetExcelEnumValue(oXLSSession.Cells(r, pExcelNextColumn(c)).Value, GetType(cSegment.NordTypeEnum), oSession.NordType)
+                            Dim oDeclination As Object = oXLSSession.Cells(r, pExcelNextColumn(c)).Value
+                            oSession.DeclinationEnabled = IsNumeric(oDeclination)
+                            If oSession.DeclinationEnabled Then oSession.Declination = oDeclination
+                            oSession.SideMeasuresType = pGetExcelEnumValue(oXLSSession.Cells(r, pExcelNextColumn(c)).Value, GetType(cSegment.SideMeasuresTypeEnum), oSession.SideMeasuresType)
+                            oSession.SideMeasuresReferTo = pGetExcelEnumValue(oXLSSession.Cells(r, pExcelNextColumn(c)).Value, GetType(cSegment.SideMeasuresReferToEnum), oSession.SideMeasuresReferTo)
+                        End If
 
                         r += 1
                     Loop
@@ -2059,6 +2076,17 @@ Module modExport
                 oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart123")
                 oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart124")
                 oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart125")
+                oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart186")
+                oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart187")
+                oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart188")
+                oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart189")
+                oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart190")
+                oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart191")
+                oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart192")
+                oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart193")
+                oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart144")
+                oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart194")
+                oXLSSession.Cells(1, pExcelNextColumn(c)).Value = modMain.GetLocalizedString("main.textpart195")
                 oXLSSession.Row(1).Style.Font.Bold = True
                 For Each oSession As cSession In Survey.Properties.Sessions
                     c = 0
@@ -2077,6 +2105,21 @@ Module modExport
                     oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.Club
                     oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.Team
                     oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.Designer
+                    oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.DataFormat.ToString
+                    oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.DistanceType.ToString
+                    oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.BearingType.ToString
+                    oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.BearingDirection.ToString
+                    oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.InclinationType.ToString
+                    oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.InclinationDirection.ToString
+                    oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.DepthType.ToString
+                    oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.NordType.ToString
+                    If oSession.DeclinationEnabled Then
+                        oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.Declination
+                    Else
+                        pExcelNextColumn(c)
+                    End If
+                    oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.SideMeasuresType.ToString
+                    oXLSSession.Cells(r, pExcelNextColumn(c)).Value = oSession.SideMeasuresReferTo.ToString
                     r += 1
                 Next
 
@@ -2190,6 +2233,19 @@ Module modExport
         Catch ex As Exception
             Return Value
         End Try
+    End Function
+
+    Private Function pGetExcelEnumValue(Value As Object, BaseEnum As Type, DefaultValue As Integer) As Integer
+        'value written as the enum name (or its number); empty or unknown values keep the default
+        Dim sValue As String = ("" & Value).Trim
+        If sValue <> "" Then
+            Try
+                Dim oValue As Object = [Enum].Parse(BaseEnum, sValue, True)
+                If [Enum].IsDefined(BaseEnum, oValue) Then Return oValue
+            Catch ex As Exception
+            End Try
+        End If
+        Return DefaultValue
     End Function
 
     Private Sub pExportBranches(Survey As cSurveyPC.cSurvey.cSurvey, Options As ExcelExportOptionsEnum, XLSCaves As OfficeOpenXml.ExcelWorksheet, Parent As cICaveInfoBranches, ByRef r As Integer, Indent As Integer)
