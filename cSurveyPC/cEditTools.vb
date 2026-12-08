@@ -853,7 +853,7 @@ Namespace cSurvey.Helper.Editor
                     Next
                 End If
             Catch ex As Exception
-
+                Call oSurvey.RaiseOnLogEvent(cSurvey.LogEntryType.Error, "paste error: " & ex.Message)
             End Try
             Return oPastedSegments
         End Function
@@ -909,32 +909,10 @@ Namespace cSurvey.Helper.Editor
         End Sub
 
         Public Sub CutSegments(ByVal Segments As cSegmentCollection)
-            Using oFile As cFile = New cFile(cFile.FileFormatEnum.CSX, "", cFile.FileOptionsEnum.EmbedResource)
-                Dim oXML As XmlDocument = oFile.Document
-                Dim oXMLParent As XmlElement = oXML.CreateElement("parent")
-                Call oXMLParent.SetAttribute("_id", oSurvey.ID)
-                For Each oSegment As cSegment In Segments
-                    Call oSegment.SaveTo(oFile, oXML, oXMLParent, cSurvey.SaveOptionsEnum.ForClipboard)
-                Next
-                Call oXML.AppendChild(oXMLParent)
-
-                Dim oDataObject As DataObject = New DataObject
-                Call oDataObject.SetData("csurvey.segments", oXML.InnerXml)
-
-                Dim sExtFormats As String = My.Application.Settings.GetSetting("clipboard.segments.extformats", "")
-                Dim bUseLocalFormat As Boolean = My.Application.Settings.GetSetting("clipboard.uselocalformat", False)
-                If sExtFormats.Contains("csv") Then
-                    Dim bBuffer() As Byte = System.Text.Encoding.UTF8.GetBytes(Segments.ToCSV(bUseLocalFormat))
-                    Dim oMS As System.IO.MemoryStream = New System.IO.MemoryStream(bBuffer)
-                    Call oDataObject.SetData(System.Windows.Forms.DataFormats.CommaSeparatedValue, oMS)
-                    'Call oDataObject.SetText(Segments.ToCSV(bUseLocalformat), TextDataFormat.CommaSeparatedValue)
-                End If
-                If sExtFormats.Contains("txt") Then
-                    Call oDataObject.SetText(Segments.ToTSV(bUseLocalFormat), TextDataFormat.Text)
-                End If
-                Call Clipboard.SetDataObject(oDataObject)
-                Call DeleteSegment()
-            End Using
+            Call CopySegments(Segments)
+            For Each oSegment As cSegment In Segments
+                Call DeleteSegment(oSegment)
+            Next
         End Sub
 
         Private Sub oUndo_OnChanged(sender As Object, e As EventArgs) Handles oUndo.OnChanged

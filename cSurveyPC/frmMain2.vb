@@ -7663,7 +7663,23 @@ Friend Class frmMain2
         If grdSegments.Focused Then
             Try
                 If grdViewSegments.GetSelectedRows.Count > 0 Then
-                    Call pGetCurrentTools.CutSegments(pSegmentsFromGridSelection())
+                    Dim oSegments As cSegmentCollection = New cSegmentCollection(oSurvey)
+                    For Each oSegment As cSegment In pSegmentsFromGridSelection(True)
+                        Dim bEnabledEdit As Boolean = ((oSegment.Splay) OrElse (Not (oSegment.IsBinded OrElse oSegment.IsOrigin))) OrElse (pGetDisableDataGridConstraint())
+                        If bEnabledEdit Then
+                            Call oSegments.Append(oSegment)
+                        End If
+                    Next
+                    If oSegments.Count > 0 Then
+                        bDisableSegmentsChangeEvent.Push()
+                        Try
+                            Call pGetCurrentTools.CutSegments(oSegments)
+                        Finally
+                            bDisableSegmentsChangeEvent.Pop()
+                        End Try
+                        Call pSurveyCalculate(False)
+                        Call pObjectPropertyDelayedLoad()
+                    End If
                 End If
             Catch
             End Try
