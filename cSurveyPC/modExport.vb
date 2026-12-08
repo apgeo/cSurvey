@@ -781,15 +781,21 @@ Module modExport
 
     Public Async Function GetTherionGitHubInfoAsync() As Task(Of cGitHubReleaseInfo)
         Dim sUrl As String = "https://api.github.com/repos/therion/therion/releases/latest"
-        Using oClient As New HttpClient()
-            ' GitHub richiede User-Agent
-            oClient.DefaultRequestHeaders.UserAgent.Add(New ProductInfoHeaderValue("cSurvey", "1.0"))
-            oClient.DefaultRequestHeaders.Accept.Add(New MediaTypeWithQualityHeaderValue("application/vnd.github+json"))
-            Dim oResponse As HttpResponseMessage = Await oClient.GetAsync(sUrl)
-            oResponse.EnsureSuccessStatusCode()
-            Dim sResponse As String = Await oResponse.Content.ReadAsStringAsync()
-            Return JsonConvert.DeserializeObject(Of cGitHubReleaseInfo)(sResponse)
-        End Using
+        Try
+            Using oClient As New HttpClient()
+                oClient.Timeout = TimeSpan.FromSeconds(15)
+                ' GitHub richiede User-Agent
+                oClient.DefaultRequestHeaders.UserAgent.Add(New ProductInfoHeaderValue("cSurvey", "1.0"))
+                oClient.DefaultRequestHeaders.Accept.Add(New MediaTypeWithQualityHeaderValue("application/vnd.github+json"))
+                Dim oResponse As HttpResponseMessage = Await oClient.GetAsync(sUrl)
+                oResponse.EnsureSuccessStatusCode()
+                Dim sResponse As String = Await oResponse.Content.ReadAsStringAsync()
+                Return JsonConvert.DeserializeObject(Of cGitHubReleaseInfo)(sResponse)
+            End Using
+        Catch ex As Exception
+            'offline, timeout, GitHub rate limit or unexpected reply: the caller shows that the online check was not possible
+            Return Nothing
+        End Try
     End Function
 
     Public Sub TherionCreateConfig(ByVal Survey As cSurveyPC.cSurvey.cSurvey, ByVal Filename As String, ByVal DataFilenames As List(Of String), ByVal Command As String)
