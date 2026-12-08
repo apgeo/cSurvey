@@ -2143,8 +2143,9 @@ Module modExport
     End Sub
 
     Private Function pSetLocalizationComboValue(Value As String, BaseEnum As Type, BaseName As String, ResourceManager As System.Resources.ResourceManager, DefaultValue As Integer) As Integer
+        If Value Is Nothing Then Value = ""
         If Value.Contains(" - ") Then
-            Return Value.Substring(Value.IndexOf(" - "))
+            Return Value.Substring(0, Value.IndexOf(" - "))
         Else
             Dim oValues = [Enum].GetValues(BaseEnum)
             Dim i As Integer = 0
