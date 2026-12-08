@@ -1524,11 +1524,15 @@ Namespace cSurvey.Design
                 Dim iFileFormat As cFile.FileFormatEnum = If(File Is Nothing, cFile.FileFormatEnum.CSX, File.FileFormat)
                 Select Case iFileFormat
                     Case cFile.FileFormatEnum.CSX
-                        oTexture = modPaint.ByteArrayToBitmap(Convert.FromBase64String(modXML.GetAttributeValue(item, "texture")))
+                        If modXML.GetAttributeValue(item, "texture", "") <> "" Then oTexture = modPaint.ByteArrayToBitmap(Convert.FromBase64String(modXML.GetAttributeValue(item, "texture")))
                     Case cFile.FileFormatEnum.CSZ
-                        Dim sImagePath As String = modXML.GetAttributeValue(item, "texture")
-                        oTexture = modPaint.ByteArrayToBitmap(DirectCast(File.Data(sImagePath), Storage.cStorageItemFile).Stream.ToArray)
+                        Dim sImagePath As String = modXML.GetAttributeValue(item, "texture", "")
+                        If sImagePath <> "" Then oTexture = modPaint.ByteArrayToBitmap(DirectCast(File.Data(sImagePath), Storage.cStorageItemFile).Stream.ToArray)
                 End Select
+                If oTexture Is Nothing Then
+                    'texture hatch chosen without an image: nothing was saved for it, so keep the brush with no texture
+                    Call oSurvey.RaiseOnLogEvent(cSurvey.LogEntryType.Warning, "texture brush without image, loaded with no texture")
+                End If
                 iTextureWrapMode = modXML.GetAttributeValue(item, "texturewrapmode")
                 oPatternBrushes = New cPatternBrushes(oSurvey)
             ElseIf iHatchType = cBrush.HatchTypeEnum.Clipart Then
