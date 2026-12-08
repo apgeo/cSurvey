@@ -200,7 +200,7 @@ Namespace cSurvey.Design3D
             Call oXmlStation.SetAttribute("x", Point.X)
             Call oXmlStation.SetAttribute("y", Point.Y)
             Call oXmlStation.SetAttribute("z", Point.Z)
-            Call oXmlStation.SetAttribute("trigpoint", oTrigPoint.Name)
+            If Not oTrigPoint Is Nothing Then Call oXmlStation.SetAttribute("trigpoint", oTrigPoint.Name)
             Call Parent.AppendChild(oXmlStation)
             Return oXmlStation
         End Function
