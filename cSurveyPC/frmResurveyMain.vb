@@ -806,7 +806,7 @@ Friend Class frmResurveyMain
                 If .ShowDialog = Windows.Forms.DialogResult.OK Then
                     Dim sStation As String = ""
                     Dim sType As String = ""
-                    Dim iScaleLen As Integer
+                    Dim iScaleLen As Single
 
                     If .optNewStation.Checked Then
                         sStation = .cboNewStation.Text

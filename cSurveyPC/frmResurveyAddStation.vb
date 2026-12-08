@@ -107,7 +107,7 @@
             Close()
         End If
         If optSecondScale.Checked Then
-            Dim iScaleLen As Integer = txtScaleSize.Value
+            Dim iScaleLen As Single = txtScaleSize.Value
             If iScaleLen = 0 Then
                 Call cSurvey.UIHelpers.Dialogs.Msgbox(GetLocalizedString("resurveyaddstation.warning5"), MsgBoxStyle.OkOnly Or MsgBoxStyle.Critical, GetLocalizedString("resurveyaddstation.warningtitle"))
             Else
