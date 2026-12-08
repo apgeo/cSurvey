@@ -11407,7 +11407,7 @@ Friend Class frmMain2
                     Call oSurvey.Properties.DataTables.Segments.Add("import_date", Data.cDataFields.TypeEnum.Date)
 
                     Dim fi As FileInfo = New FileInfo(Filename)
-                    Using sr As StreamReader = New StreamReader(fi.FullName, System.Text.Encoding.ASCII)
+                    Using sr As StreamReader = New StreamReader(fi.FullName, modText.GetTextFileEncoding(fi.FullName))
                         If Not sr.EndOfStream Then
                             If bSkipFirstLine Then
                                 Call sr.ReadLine()
@@ -11569,7 +11569,7 @@ Friend Class frmMain2
 
                 Dim fi As FileInfo = New FileInfo(Filename)
 
-                Using sr As StreamReader = New StreamReader(fi.FullName, System.Text.Encoding.ASCII)
+                Using sr As StreamReader = New StreamReader(fi.FullName, modText.GetTextFileEncoding(fi.FullName))
                     Dim sVersion As String = sr.ReadLine
                     Dim bVersionOk As Boolean = False
                     If sVersion Like "Version *" Then
@@ -12670,7 +12670,7 @@ Friend Class frmMain2
                     Call pSurveyProgress("import", cSurvey.cSurvey.OnProgressEventArgs.ProgressActionEnum.Begin, 0, GetLocalizedString("main.progressbegin6"), cSurvey.cSurvey.OnProgressEventArgs.ProgressOptionsEnum.ImageImport Or cSurvey.cSurvey.OnProgressEventArgs.ProgressOptionsEnum.ShowPercentage Or cSurvey.cSurvey.OnProgressEventArgs.ProgressOptionsEnum.ShowProgressWindow)
 
                     Dim fi As FileInfo = New FileInfo(Filename)
-                    Using sr As StreamReader = New StreamReader(fi.FullName, System.Text.Encoding.ASCII)
+                    Using sr As StreamReader = New StreamReader(fi.FullName, modText.GetTextFileEncoding(fi.FullName))
                         If Not sr.EndOfStream Then
                             Do Until sr.EndOfStream
                                 sLine = sr.ReadLine
@@ -12933,7 +12933,7 @@ Friend Class frmMain2
         bDisableTrigpointsChangeEvent.Push()
 
         Dim fi As FileInfo = New FileInfo(Filename)
-        Using sr As StreamReader = New StreamReader(fi.FullName, System.Text.Encoding.ASCII)
+        Using sr As StreamReader = New StreamReader(fi.FullName, modText.GetTextFileEncoding(fi.FullName))
             Dim sLine As String = ""
             Dim iLineCount As Integer = 0
             Dim iCaveLineCount As Integer = 0
@@ -13085,7 +13085,7 @@ Friend Class frmMain2
                     Call oSurvey.Properties.DataTables.Segments.Add("import_date", Data.cDataFields.TypeEnum.Date)
 
                     Dim fi As FileInfo = New FileInfo(Filename)
-                    Using sr As StreamReader = New StreamReader(fi.FullName, System.Text.Encoding.ASCII)
+                    Using sr As StreamReader = New StreamReader(fi.FullName, modText.GetTextFileEncoding(fi.FullName))
                         Dim sLine As String = ""
                         Dim iLineCount As Integer = 0
                         Dim iCaveLineCount As Integer = 0
@@ -13396,7 +13396,7 @@ Friend Class frmMain2
                 Call oSurvey.Properties.DataTables.Segments.Add("import_date", Data.cDataFields.TypeEnum.Date)
 
                 Dim fi As FileInfo = New FileInfo(Filename)
-                Using sr As StreamReader = New StreamReader(fi.FullName, System.Text.Encoding.ASCII)
+                Using sr As StreamReader = New StreamReader(fi.FullName, modText.GetTextFileEncoding(fi.FullName))
                     Dim sLine As String = ""
                     Dim iLineCount As Integer = 0
                     Dim iCaveLineCount As Integer = 0

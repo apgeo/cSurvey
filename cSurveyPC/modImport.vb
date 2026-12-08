@@ -513,7 +513,7 @@ Module modImport
         End If
         Dim sBranch As String
 
-        Using sr As StreamReader = New StreamReader(fi.FullName, System.Text.Encoding.ASCII)
+        Using sr As StreamReader = New StreamReader(fi.FullName, modText.GetTextFileEncoding(fi.FullName))
             Dim bScrapStarted As Boolean
             Dim bLineStarted As Boolean
             Dim bAreaStarted As Boolean
