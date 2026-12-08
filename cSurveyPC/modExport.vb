@@ -1721,6 +1721,11 @@ Module modExport
                     Dim oSegment As cSegment = New cSegment(Survey)
                     Dim sFrom As String = "" & oXLSSegment.Cells(r, 4).Value
                     If sFrom = "" Then Exit Do
+                    'the export repeats the header row at every change of session: its distance cell is a caption, not a number
+                    If TypeOf oXLSSegment.Cells(r, 6).Value Is String AndAlso Not IsNumeric(oXLSSegment.Cells(r, 6).Value) Then
+                        r += 1
+                        Continue Do
+                    End If
 
                     Dim sSession As String = "" & oXLSSegment.Cells(r, c).Value
                     If bSession Then
