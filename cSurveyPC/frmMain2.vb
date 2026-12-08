@@ -11454,9 +11454,9 @@ Friend Class frmMain2
                                 End If
 
                                 If bZeroSymbol Then
-                                    For Each field In sLineParts
-                                        If field.Length = 1 And sZeroSymbol.Contains(field) Then
-                                            field = "0"
+                                    For iField As Integer = 0 To sLineParts.Length - 1
+                                        If sLineParts(iField).Length = 1 And sZeroSymbol.Contains(sLineParts(iField)) Then
+                                            sLineParts(iField) = "0"
                                         End If
                                     Next
                                 End If
