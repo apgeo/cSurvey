@@ -1708,6 +1708,15 @@ Namespace cSurvey
             End Get
         End Property
 
+        Private oLinkedSurveysLoadChain As List(Of String) = New List(Of String)
+
+        Friend ReadOnly Property LinkedSurveysLoadChain As List(Of String)
+            Get
+                'files of the linked surveys that are loading this one, this one included (empty for the open survey): used to stop surveys linked in a loop
+                Return oLinkedSurveysLoadChain
+            End Get
+        End Property
+
         Friend Function GetAllDesignItems(LayerType As cLayers.LayerTypeEnum, ItemType As Items.cIItem.cItemTypeEnum) As List(Of cItem)
             Dim oAllItems As List(Of cItem) = New List(Of cItem)
             Call oAllItems.AddRange(oPlan.Layers(LayerType).GetAllItems(ItemType))

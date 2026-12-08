@@ -162,8 +162,15 @@ Namespace cSurvey
         Private Sub pRefresh(Recursive As Boolean)
             Try
                 oLastException = Nothing
-                If My.Computer.FileSystem.FileExists(sFilename) Then
+                If My.Computer.FileSystem.FileExists(sFilename) AndAlso oLinkedSurveys.Survey.LinkedSurveysLoadChain.Contains(IO.Path.GetFullPath(sFilename).ToLower) Then
+                    'this file is already loading as a parent of this survey (surveys linked in a loop): do not load it again
+                    Call oLinkedSurveys.Survey.RaiseOnLogEvent(cSurvey.LogEntryType.Warning, "Survey file """ & sFilename & """ is linked in a loop")
+                    oLinkedSurvey = Nothing
+                    oLastException = New cDuplicatedLinkedSurveyException(sFilename, "")
+                ElseIf My.Computer.FileSystem.FileExists(sFilename) Then
                     oLinkedSurvey = New cSurvey
+                    Call oLinkedSurvey.LinkedSurveysLoadChain.AddRange(oLinkedSurveys.Survey.LinkedSurveysLoadChain)
+                    Call oLinkedSurvey.LinkedSurveysLoadChain.Add(IO.Path.GetFullPath(sFilename).ToLower)
                     Dim oResult As cActionResult = oLinkedSurvey.Load(sFilename, cSurvey.LoadOptionsEnum.IsLinkedSurvey)
                     If Not oResult.Result Then
                         oLastException = oResult.Exception
