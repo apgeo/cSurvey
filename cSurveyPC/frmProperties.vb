@@ -644,7 +644,8 @@ Friend Class frmProperties
             'End If
 
             .GlobalDeclinationEnabled = chkGlobalDecMag.Checked
-            .GlobalDeclination = txtGlobalDecMag.Text
+            Dim sGlobalDeclination As Single
+            If pTryParseDeclination(txtGlobalDecMag.Text, sGlobalDeclination) Then .GlobalDeclination = sGlobalDeclination
 
             '.NordType = cboNordType.SelectedIndex
             '.DeclinationEnabled = chkDecMag.Checked
@@ -1396,9 +1397,16 @@ Friend Class frmProperties
         txtSessionDecMag.Enabled = bEnabled And chkSessionDecMag.Checked
     End Sub
 
+    Private Function pTryParseDeclination(ByVal Value As String, ByRef Declination As Single) As Boolean
+        'accept both "." and "," as decimal separator, whatever the current culture (no thousands separator)
+        If Single.TryParse(Value, Globalization.NumberStyles.Float, Globalization.CultureInfo.CurrentCulture, Declination) Then Return True
+        Return Single.TryParse(modNumbers.AnyDecimalSeparatorToPoint(Value), Globalization.NumberStyles.Float, Globalization.CultureInfo.InvariantCulture, Declination)
+    End Function
+
     Private Sub txtSessionDecMag_Validated(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtSessionDecMag.Validated
         Try
-            Dim sDeclination As Single = txtSessionDecMag.Text
+            Dim sDeclination As Single
+            If Not pTryParseDeclination(txtSessionDecMag.Text, sDeclination) Then Exit Sub
             Dim oCI As cSessionEditPlaceHolder = tvSessions.GetFocusedObject
             Select Case oCI.Type
                 Case "session", "defaultsession"
