@@ -280,7 +280,7 @@ Friend Class frmScaleRules
             If txtDesignTextScaleFactor.Enabled Then Call DesignProperties.SetValue("DesignTextScaleFactor", txtDesignTextScaleFactor.Value)
             If txtDesignTextFont.Enabled Then Call DesignProperties.SetValue("DesignTextFont", txtDesignTextFont.Tag)
 
-            If txtDesignCrossSectionTextScaleFactor.Enabled Then Call DesignProperties.SetValue("DesignCrossSectionTextScaleFactor", txtDesignCrossSectionMarkerArrowScaleFactor.Value)
+            If txtDesignCrossSectionTextScaleFactor.Enabled Then Call DesignProperties.SetValue("DesignCrossSectionTextScaleFactor", txtDesignCrossSectionTextScaleFactor.Value)
             If txtDesignCrossSectionMarkerTextScaleFactor.Enabled Then Call DesignProperties.SetValue("DesignCrossSectionMarkerTextScaleFactor", txtDesignCrossSectionMarkerTextScaleFactor.Value)
             If txtDesignCrossSectionMarkerArrowScaleFactor.Enabled Then Call DesignProperties.SetValue("DesignCrossSectionMarkerArrowScaleFactor", txtDesignCrossSectionMarkerArrowScaleFactor.Value)
 
